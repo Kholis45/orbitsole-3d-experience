@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "3d:optimize": "gltf-transform dedupe public/models/orbitsole.glb public/models/orbitsole.glb && gltf-transform prune public/models/orbitsole.glb public/models/orbitsole.glb && gltf-transform weld public/models/orbitsole.glb public/models/orbitsole.glb && gltf-transform draco public/models/orbitsole.glb public/models/orbitsole.glb --level=7 && gltf-transform meshopt public/models/orbitsole.glb public/models/orbitsole.glb && gltf-transform resize public/models/orbitsole.glb public/models/orbitsole.glb --width=2048 --height=2048 && gltf-transform webp public/models/orbitsole.glb public/models/orbitsole.glb",
+    "3d:check": "node scripts/check-gltf.js"
   },
   "dependencies": {
     "@gltf-transform/cli": "^4.5.1",
