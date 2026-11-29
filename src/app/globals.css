@@ -1,26 +1,287 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── CSS Variables from Design Tokens ─────────────────────────────────── */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  /* Studio Light Theme */
+  --studio-bg-primary: #FAFAFA;
+  --studio-bg-secondary: #F0F0F3;
+  --studio-bg-tertiary: #E4E4E9;
+  --studio-bg-canvas: #FFFFFF;
+
+  --studio-text-primary: #0A0A0F;
+  --studio-text-secondary: #2D2D3A;
+  --studio-text-tertiary: #5A5A6E;
+  --studio-text-inverse: #FAFAFA;
+  --studio-text-link: #0066CC;
+  --studio-text-link-hover: #004499;
+
+  --studio-accent-primary: #0066CC;
+  --studio-accent-primary-hover: #004499;
+  --studio-accent-secondary: #FF6B1A;
+  --studio-accent-tertiary: #4A90D9;
+
+  --studio-glass-light: rgba(255, 255, 255, 0.72);
+  --studio-glass-medium: rgba(255, 255, 255, 0.56);
+  --studio-glass-heavy: rgba(255, 255, 255, 0.40);
+  --studio-glass-border: rgba(10, 10, 15, 0.08);
+  --studio-glass-shadow: rgba(10, 10, 15, 0.12);
+
+  /* Colorways */
+  --colorway-orbital-silver-upper: #E8E8EC;
+  --colorway-orbital-silver-midsole: #1A1A2E;
+  --colorway-orbital-silver-outsole: #0D0D12;
+  --colorway-orbital-silver-laces: #E8E8EC;
+  --colorway-orbital-silver-accent: #B8C5D6;
+
+  --colorway-solar-flare-upper: #FF6B1A;
+  --colorway-solar-flare-midsole: #FFD700;
+  --colorway-solar-flare-outsole: #1A1A1A;
+  --colorway-solar-flare-laces: #FFD700;
+  --colorway-solar-flare-accent: #FF6B1A;
+
+  --colorway-lunar-void-upper: #0A0A0F;
+  --colorway-lunar-void-midsole: #FFFFFF;
+  --colorway-lunar-void-outsole: #2D2D3A;
+  --colorway-lunar-void-laces: #FFFFFF;
+  --colorway-lunar-void-accent: #4A90D9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --studio-bg-primary: #0A0A0F;
+    --studio-bg-secondary: #14141C;
+    --studio-bg-tertiary: #1E1E2A;
+    --studio-bg-canvas: #0D0D14;
+
+    --studio-text-primary: #F0F0F5;
+    --studio-text-secondary: #C8C8D4;
+    --studio-text-tertiary: #8A8A9E;
+    --studio-text-inverse: #0A0A0F;
+    --studio-text-link: #66A3FF;
+    --studio-text-link-hover: #8CC0FF;
+
+    --studio-accent-primary: #66A3FF;
+    --studio-accent-primary-hover: #8CC0FF;
+    --studio-accent-secondary: #FF8C4A;
+    --studio-accent-tertiary: #7AC3FF;
+
+    --studio-glass-light: rgba(20, 20, 28, 0.72);
+    --studio-glass-medium: rgba(20, 20, 28, 0.56);
+    --studio-glass-heavy: rgba(20, 20, 28, 0.40);
+    --studio-glass-border: rgba(240, 240, 245, 0.10);
+    --studio-glass-shadow: rgba(0, 0, 0, 0.40);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─── Typography ───────────────────────────────────────────────────────── */
+
+@theme inline {
+  --font-display: var(--font-geist-sans);
+  --font-body: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ─── Glassmorphic Utilities ───────────────────────────────────────────── */
+
+.glassmorphic {
+  background: var(--studio-glass-medium);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--studio-glass-border);
+  box-shadow: 0 8px 32px 0 var(--studio-glass-shadow);
+}
+
+.glassmorphic-light {
+  background: var(--studio-glass-light);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--studio-glass-border);
+  box-shadow: 0 4px 16px 0 var(--studio-glass-shadow);
+}
+
+.glassmorphic-heavy {
+  background: var(--studio-glass-heavy);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid var(--studio-glass-border);
+  box-shadow: 0 16px 48px 0 var(--studio-glass-shadow);
+}
+
+/* ─── Hotspot Pin Styles ───────────────────────────────────────────────── */
+
+.hotspot-pin {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hotspot-pin:hover {
+  transform: scale(1.3);
+}
+
+.hotspot-pin:focus-visible {
+  outline: 2px solid var(--studio-accent-primary);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.pin-outer {
+  width: 100%;
+  height: 100%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent);
+  animation: pin-pulse 2s ease-in-out infinite;
+  color: var(--studio-accent-primary);
+}
+
+.pin-inner {
+  width: 6px;
+  height: 6px;
+  margin: 4px auto 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.hotspot-pin.active .pin-outer {
+  animation: none;
+  border-width: 3px;
+  box-shadow: 0 0 16px currentColor;
+}
+
+.hotspot-pin.active .pin-inner {
+  width: 8px;
+  height: 8px;
+  margin: 3px auto 0;
+}
+
+.pin-label {
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 8px;
+  background: var(--studio-glass-heavy);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--studio-glass-border);
+  border-radius: 6px;
+  font: 500 11px var(--font-mono);
+  color: var(--studio-text-primary);
+  pointer-events: none;
+  opacity: 0;
+  animation: label-in 0.2s ease forwards;
+}
+
+@keyframes pin-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes label-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ─── Scrollbar Styles ─────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--studio-bg-tertiary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-text-tertiary);
+}
+
+/* ─── Selection Styles ─────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--studio-accent-primary);
+  color: var(--studio-text-inverse);
+}
+
+/* ─── Focus Styles ─────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--studio-accent-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Reduced Motion ───────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Canvas Container ─────────────────────────────────────────────────── */
+
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  background: var(--studio-bg-canvas);
+}
+
+/* ─── Chapter Section Spacing ──────────────────────────────────────────── */
+
+.chapter-section {
+  min-height: 100vh;
+  position: relative;
+}
+
+.chapter-section:last-child {
+  min-height: 120vh; /* Extra space for configurator */
+}
+
+/* ─── Utility Classes ──────────────────────────────────────────────────── */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Print Styles ─────────────────────────────────────────────────────── */
+
+@media print {
+  .hotspot-pin,
+  .floating-nav,
+  .chapter-overlay,
+  canvas {
+    display: none !important;
+  }
 }
